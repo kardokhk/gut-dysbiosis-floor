@@ -1,0 +1,160 @@
+# ============================================================================
+# .gitignore  --  gut-dysbiosis-floor  (CODE-ONLY repository)
+# ----------------------------------------------------------------------------
+# The working tree on disk also holds 450+ GB of raw sequencing data, large
+# intermediate matrices, reference databases and the manuscript -- none of
+# which belong in version control. Strategy: ignore the big data/output
+# directories wholesale, ignore data- and output-shaped file extensions
+# everywhere, then re-include source code (.py/.R/.sh/...) and the small
+# root scaffolding files. Git cannot re-include a file whose PARENT directory
+# is ignored, so the wholesale-ignored dirs below must contain no code we want.
+# ============================================================================
+
+# --- 1. Large data / reference / output directories (ignored wholesale) ----
+metagenomics/raw_metagenomics/
+metagenomics/processed/
+metagenomics/ref/
+metagenomics/logs/
+metagenomics/flags/
+metabolomics/
+
+# --- 2. The manuscript (maintained separately; never tracked here) ---------
+manuscript/
+
+# --- 3. Data- and output-shaped files anywhere in the tree -----------------
+# Sequencing / alignments
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.fasta
+*.fasta.gz
+*.fa
+*.sam
+*.bam
+*.bai
+*.cram
+# Aligner / classifier indices and databases
+*.bt2
+*.bt2l
+*.k2d
+*.kdb
+*.mmi
+*.idx
+# Serialised matrices / binary intermediates
+*.rds
+*.RDS
+*.RData
+*.Rda
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.h5ad
+*.biom
+# Archives
+*.zip
+*.gz
+*.bz2
+*.xz
+*.tar
+*.tgz
+*.7z
+# Tabular / structured data outputs
+*.tsv
+*.csv
+*.tab
+*.json
+*.txt
+# Internal stage reports / notes / decision logs (only the root README is kept)
+*.md
+# Pipeline run artefacts (sentinels, status flags, captured stdio)
+*.flag
+*.DONE
+*.done
+*.stdout
+*.stderr
+*.status
+# Rendered figures / documents (regenerated from code)
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.svg
+*.tiff
+*.eps
+*.html
+# LaTeX build artefacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# --- 4. Python / R / OS / editor cruft --------------------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+.Rhistory
+.Rproj.user/
+.Ruserdata
+.DS_Store
+Thumbs.db
+nohup.out
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+core
+.idea/
+.vscode/
+
+# --- 5. Secrets / credentials ----------------------------------------------
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+.netrc
+credentials*
+*.secret
+
+# --- 6. Re-include source code anywhere (NOT under wholesale-ignored dirs) --
+!*.py
+!*.R
+!*.r
+!*.sh
+!*.bash
+!*.pl
+!*.smk
+!*.snakefile
+!*.nf
+!Snakefile
+!Makefile
+!*.yml
+!*.yaml
+!*.toml
+!*.cfg
+!*.ini
+
+# --- 7. Re-include root project scaffolding --------------------------------
+!/README.md
+!/LICENSE
+!/.gitignore

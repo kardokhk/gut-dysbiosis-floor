@@ -1,0 +1,43 @@
+# Conda environment for the Python analysis stack of gut-dysbiosis-floor.
+#
+# Create with:
+#   conda env create -f environment.yml
+#   conda activate gut-dysbiosis-floor
+#
+# This file covers the PYTHON side only. The following must be installed
+# separately (they are not Python packages and/or are best managed on their
+# own):
+#
+#   R / Bioconductor packages:
+#     - ANCOMBC (ANCOM-BC2)   differential abundance
+#     - MMUPHin               batch-aware cross-cohort meta-analysis
+#     - mixOmics (DIABLO)     multi-omic integration
+#     - MintTea               multi-omic module discovery
+#     - Maaslin2              multivariable association testing
+#
+#   External tools (e.g. via bioconda):
+#     - fastp                 read QC and trimming
+#     - bowtie2               host-read removal (GRCh38 index)
+#     - kraken2               read-level taxonomic classification
+#     - metaphlan >= 4        marker-based taxonomic profiling
+#     - humann   >= 3         functional profiling
+#                             (MetaPhlAn 4 / HUMAnN 3 use the CHOCOPhlAn
+#                              January 2025 SGB release)
+
+name: gut-dysbiosis-floor
+
+channels:
+  - conda-forge
+  - bioconda
+
+dependencies:
+  - python>=3.10
+  - pandas>=2.0
+  - numpy>=1.24
+  - scipy>=1.10
+  - scikit-learn>=1.3
+  - statsmodels>=0.14
+  - matplotlib>=3.7
+  - scikit-bio>=0.5
+  - networkx>=3.0
+  - pip
